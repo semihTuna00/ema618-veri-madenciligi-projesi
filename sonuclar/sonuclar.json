@@ -1,0 +1,377 @@
+{
+  "source": "Tek sabit full-r050-rr1.5-sl2 V2 yerel simülasyon defteri; gerçek broker işlemi değil",
+  "n": 200,
+  "train_n": 132,
+  "test_n": 68,
+  "purged_n": 0,
+  "duplicates": 0,
+  "missing_cells_numeric": 0,
+  "train_positive": 43,
+  "test_positive": 26,
+  "total_positive": 69,
+  "total_nonpositive": 131,
+  "exit_reasons": {
+    "SL": 102,
+    "TP": 56,
+    "BE": 25,
+    "CLOCK": 16,
+    "CUTOFF": 1
+  },
+  "period_start_tsi": "2026-11-23T04:00:00+03:00",
+  "period_end_tsi": "2026-12-04T11:52:47.700000+03:00",
+  "split_tsi": "2026-12-01T00:00:00+03:00",
+  "numeric_features": [
+    "hour",
+    "weekday",
+    "side",
+    "ema_gap_atr",
+    "atr_pct",
+    "body_atr",
+    "range_atr",
+    "close_location",
+    "ret3_atr",
+    "ema6_slope_atr",
+    "h1_ema_gap_atr"
+  ],
+  "categorical_features": [
+    "symbol"
+  ],
+  "target_definition": "1 if original net pnl>0; else0 (negative or zero). Not the same as TP/SL reason.",
+  "models": {
+    "Çoğunluk temel modeli": {
+      "train": {
+        "accuracy": 0.6742424242424242,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "confusion_matrix": [
+          [
+            89,
+            0
+          ],
+          [
+            43,
+            0
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.6176470588235294,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "roc_auc": 0.5,
+        "confusion_matrix": [
+          [
+            42,
+            0
+          ],
+          [
+            26,
+            0
+          ]
+        ]
+      }
+    },
+    "Karar Ağacı": {
+      "train": {
+        "accuracy": 0.7348484848484849,
+        "balanced_accuracy": 0.7312516331330023,
+        "precision": 0.5740740740740741,
+        "recall": 0.7209302325581395,
+        "f1": 0.6391752577319587,
+        "roc_auc": 0.783381238568069,
+        "confusion_matrix": [
+          [
+            66,
+            23
+          ],
+          [
+            12,
+            31
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.6323529411764706,
+        "balanced_accuracy": 0.5924908424908425,
+        "precision": 0.5238095238095238,
+        "recall": 0.4230769230769231,
+        "f1": 0.46808510638297873,
+        "roc_auc": 0.61492673992674,
+        "confusion_matrix": [
+          [
+            32,
+            10
+          ],
+          [
+            15,
+            11
+          ]
+        ]
+      }
+    },
+    "Random Forest": {
+      "train": {
+        "accuracy": 0.8257575757575758,
+        "balanced_accuracy": 0.8166971518160439,
+        "precision": 0.7083333333333334,
+        "recall": 0.7906976744186046,
+        "f1": 0.7472527472527473,
+        "roc_auc": 0.9210870133263653,
+        "confusion_matrix": [
+          [
+            75,
+            14
+          ],
+          [
+            9,
+            34
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.5882352941176471,
+        "balanced_accuracy": 0.5421245421245422,
+        "precision": 0.45,
+        "recall": 0.34615384615384615,
+        "f1": 0.391304347826087,
+        "roc_auc": 0.5018315018315018,
+        "confusion_matrix": [
+          [
+            31,
+            11
+          ],
+          [
+            17,
+            9
+          ]
+        ]
+      }
+    }
+  },
+  "feature_importance": [
+    {
+      "variable": "close_location",
+      "label": "Mum içi kapanış konumu",
+      "auc_drop_mean": 0.028785103785103763,
+      "auc_drop_std": 0.026323852576425073
+    },
+    {
+      "variable": "h1_ema_gap_atr",
+      "label": "H1 EMA farkı / ATR",
+      "auc_drop_mean": 0.026221001221001215,
+      "auc_drop_std": 0.021033695290244597
+    },
+    {
+      "variable": "hour",
+      "label": "Giriş saati (TSİ)",
+      "auc_drop_mean": 0.011050061050061018,
+      "auc_drop_std": 0.007595520718246536
+    },
+    {
+      "variable": "symbol",
+      "label": "Ürün",
+      "auc_drop_mean": 0.009737484737484725,
+      "auc_drop_std": 0.01109151252247871
+    },
+    {
+      "variable": "atr_pct",
+      "label": "M5 ATR / fiyat (%)",
+      "auc_drop_mean": 0.008089133089133073,
+      "auc_drop_std": 0.04797642460378804
+    },
+    {
+      "variable": "side",
+      "label": "İşlem yönü",
+      "auc_drop_mean": 0.004426129426129412,
+      "auc_drop_std": 0.0017864316103051907
+    },
+    {
+      "variable": "ema6_slope_atr",
+      "label": "EMA6 eğimi / ATR",
+      "auc_drop_mean": -0.0008547008547008665,
+      "auc_drop_std": 0.008197320621066574
+    },
+    {
+      "variable": "body_atr",
+      "label": "Mum gövdesi / ATR",
+      "auc_drop_mean": -0.0011294261294261365,
+      "auc_drop_std": 0.00768606691044352
+    },
+    {
+      "variable": "ema_gap_atr",
+      "label": "M5 EMA farkı / ATR",
+      "auc_drop_mean": -0.00686813186813186,
+      "auc_drop_std": 0.012710477561954269
+    },
+    {
+      "variable": "ret3_atr",
+      "label": "3 mum değişimi / ATR",
+      "auc_drop_mean": -0.01688034188034189,
+      "auc_drop_std": 0.015446419504099881
+    },
+    {
+      "variable": "weekday",
+      "label": "Haftanın günü",
+      "auc_drop_mean": -0.01715506715506717,
+      "auc_drop_std": 0.011341846100164537
+    },
+    {
+      "variable": "range_atr",
+      "label": "Mum aralığı / ATR",
+      "auc_drop_mean": -0.037759462759462785,
+      "auc_drop_std": 0.029160288617949923
+    }
+  ],
+  "clusters": [
+    {
+      "cluster": 0,
+      "train_n": 31,
+      "train_wr": 0.4838709677419355,
+      "train_pnl": 25.769999999999996,
+      "test_n": 18,
+      "test_wr": 0.3333333333333333,
+      "test_pnl": -10.030000000000012,
+      "train_features": {
+        "ema_gap_atr": -0.07825780504701582,
+        "atr_pct": 0.16703210333097568,
+        "body_atr": -0.48070940384967076,
+        "range_atr": 0.9545222908952182,
+        "close_location": 0.16695010845810487,
+        "ret3_atr": -0.8549958006135011,
+        "ema6_slope_atr": -0.17328454830824458,
+        "h1_ema_gap_atr": -0.0752618090188194
+      }
+    },
+    {
+      "cluster": 1,
+      "train_n": 34,
+      "train_wr": 0.3235294117647059,
+      "train_pnl": -58.01,
+      "test_n": 20,
+      "test_wr": 0.35,
+      "test_pnl": -25.29,
+      "train_features": {
+        "ema_gap_atr": -0.3120213917012676,
+        "atr_pct": 0.12068010282341245,
+        "body_atr": 0.12202159431522404,
+        "range_atr": 0.7389638158801557,
+        "close_location": 0.4955426860356532,
+        "ret3_atr": -0.18158000745640482,
+        "ema6_slope_atr": -0.07463752931088531,
+        "h1_ema_gap_atr": -0.7044114550214868
+      }
+    },
+    {
+      "cluster": 2,
+      "train_n": 67,
+      "train_wr": 0.2537313432835821,
+      "train_pnl": -195.99000000000004,
+      "test_n": 30,
+      "test_wr": 0.43333333333333335,
+      "test_pnl": 77.63,
+      "train_features": {
+        "ema_gap_atr": 0.42210124476427435,
+        "atr_pct": 0.12671526368336208,
+        "body_atr": 0.008267247563505407,
+        "range_atr": 0.7633206341323883,
+        "close_location": 0.6103628943209882,
+        "ret3_atr": 0.6452459944453516,
+        "ema6_slope_atr": 0.18450158919278614,
+        "h1_ema_gap_atr": 0.6390980507148465
+      }
+    }
+  ],
+  "silhouette_train": 0.20582725145600905,
+  "filters": [
+    {
+      "name": "Filtresiz mevcut test kayıtları",
+      "selected_n": 68,
+      "selected_net_pnl_fixed_lots": 42.30999999999998,
+      "selected_wr": 0.38235294117647056
+    },
+    {
+      "name": "Çoğunluk temel modeli",
+      "selected_n": 0,
+      "selected_net_pnl_fixed_lots": 0.0,
+      "selected_wr": null
+    },
+    {
+      "name": "Karar Ağacı",
+      "selected_n": 21,
+      "selected_net_pnl_fixed_lots": 115.11,
+      "selected_wr": 0.5238095238095238
+    },
+    {
+      "name": "Random Forest",
+      "selected_n": 20,
+      "selected_net_pnl_fixed_lots": 86.75,
+      "selected_wr": 0.45
+    },
+    {
+      "name": "Eğitim PnL pozitif K-Means kümeleri",
+      "selected_n": 18,
+      "selected_net_pnl_fixed_lots": -10.030000000000012,
+      "selected_wr": 0.3333333333333333,
+      "clusters": [
+        0
+      ]
+    }
+  ],
+  "hyperparameter_search": false,
+  "seed": 618,
+  "rf_params": {
+    "n_estimators": 300,
+    "max_depth": 4,
+    "min_samples_leaf": 8,
+    "max_features": "sqrt",
+    "class_weight": "balanced"
+  },
+  "tree_params": {
+    "max_depth": 3,
+    "min_samples_leaf": 8,
+    "class_weight": "balanced"
+  },
+  "versions": {
+    "python": "3.13.7",
+    "sklearn": "1.7.2",
+    "pandas": "2.3.2",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1"
+  },
+  "data_leakage_checks": {
+    "m5_closes_strictly_before_entry": true,
+    "h1_closed_at_or_before_entry": true,
+    "train_labels_known_at_cut": true,
+    "excluded_predictors": [
+      "pnl",
+      "exitPrice",
+      "exit_at",
+      "exit_reason",
+      "balanceAfter",
+      "MFE/MAE",
+      "target",
+      "entry_at absolute timestamp"
+    ],
+    "split_random_shuffle": false
+  },
+  "source_sha256": {
+    "veri\\EURUSD-h1.json": "aa56a5a4968c03e3df37c6cff81b9a53f1b70523fd2855bbc65130d0987e2a9f",
+    "veri\\EURUSD-m5.json": "5935e1c06e89adeffbc975c6e5e6969cd9b13c1c4c7fb88acc7a3791153bd098",
+    "veri\\islem_defteri.json": "8d7889dd0a56d8e6aa34314e48278114f52c25080562f780440f8a6e8be71385",
+    "veri\\NAS100-h1.json": "11ecc157e2f9c8de7516da9fe2523068f9bde54a7a62416a1b668d76d9d874a5",
+    "veri\\NAS100-m5.json": "203c673851ffdbc78efe2eaf950d46231b535337fe7ec9bf47a972c3768cb787",
+    "veri\\SpotBrent-h1.json": "772ac7941a10ede7f7800e6847e94b90e8cae6b401196fc4568cbfb5c99cc195",
+    "veri\\SpotBrent-m5.json": "ea194df8388d739ec7c6cb93fcff761efa8faf39aad1788f338c9762d28aebe6",
+    "veri\\US2000-h1.json": "3192b29b487550b696549300711d401fe464e2e1de7db43a30009d1fc3c48470",
+    "veri\\US2000-m5.json": "da7035427ed244af55f9f08011d1a3f6fa1df13c598e90204b60850d2c74fca8",
+    "veri\\US500-h1.json": "d8f658a2f4430d985706bf12c91d6b6f2012c002db49056c58fcd6116d3ad75a",
+    "veri\\US500-m5.json": "1c192611967af23e7dad9826cb726f488516c51c20056fc16c94e23b2e55493d",
+    "veri\\XAUUSD-h1.json": "98bf707168937095a587c28a1a6af81b67f195e6760fb18165765fe6d79e9b20",
+    "veri\\XAUUSD-m5.json": "a7fa55a0b572a5652b30e1dcc4826560c14831b5d6eedec89b53d87406536a1d"
+  }
+}

@@ -6,10 +6,10 @@ canlı işlem veya özel erişim bilgisi içermez.
 
 ## Önce neye bakmalı?
 
-1. PDF raporunu okuyun. İstatistiklerin yöntemleri ve sınırları açıklanır.
+1. PDF raporu ders teslimiyle ayrı sunulur; kişisel öğrenci bilgileri nedeniyle bu herkese açık depoya eklenmemiştir.
 2. `sonuclar/islem-ozellik-veriseti.csv`: 200 işlem ve girişte bilinen özellikler.
 3. `sonuclar/test-tahminleri.csv`: 68 test işleminin gerçek ve tahmin sınıfları.
-4. `calisma.py`: hesaplamaların tamamı; `rapor.py`: PDF üretimi.
+4. `calisma.py`: hesaplamaların tamamı.
 
 ## Çalıştırma
 
@@ -24,8 +24,6 @@ python calisma.py
 Sonuçlar `sonuclar/` ve `grafikler/` altına yazılır. `LOKY_MAX_CPU_COUNT`
 eski Windows wmic bulunamadığında çekirdek sayısı uyarısını önler; model
 parametrelerini değiştirmez. Ana hesaplama için PDF oluşturmak gerekmez.
-PDF üretimi ayrıca PyMuPDF ve Pillow gerektirir; `rapor.py` Windows Arial
-fontlarını kullanır, PDF'yi çalışma dizinindeki `output/pdf/` altına yazar.
 
 ## Veri kaynağı
 
@@ -52,8 +50,6 @@ Sonuç JSON'u paket sürümleri, kaynak SHA-256 özetleri ve sızıntı kontroll
 - Kaynak simülasyonun fiyat, maliyet ve gerçekleşme varsayımları devralınır;
   bu çalışma bunları bağımsız broker kayıtlarıyla doğrulamaz.
 - Önceden araştırılmış kısa dönem kullanılır; yeni ve tamamen kör ileri test değildir.
-- rapor.html, rapor metni ve tablolarının düzenlenebilir kopyasıdır;
-  baskı için şekilleri de içeren PDF esas alınmalıdır.
 
 ## Yöntem kaynakları (17 Aralık 2026)
 

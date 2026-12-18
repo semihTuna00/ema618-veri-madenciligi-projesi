@@ -1,0 +1,16 @@
+|--- num__close_location <= 0.767
+|   |--- num__atr_pct <= 0.112
+|   |   |--- num__ret3_atr <= -0.022
+|   |   |   |--- class: 0
+|   |   |--- num__ret3_atr >  -0.022
+|   |   |   |--- class: 0
+|   |--- num__atr_pct >  0.112
+|   |   |--- num__h1_ema_gap_atr <= 0.701
+|   |   |   |--- class: 1
+|   |   |--- num__h1_ema_gap_atr >  0.701
+|   |   |   |--- class: 0
+|--- num__close_location >  0.767
+|   |--- num__close_location <= 0.886
+|   |   |--- class: 0
+|   |--- num__close_location >  0.886
+|   |   |--- class: 0

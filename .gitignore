@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+.env
+*.pem
+*.key
+*.pdf
+rapor.py
+kapak-bilgileri.json
